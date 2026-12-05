@@ -1,0 +1,43 @@
+[package]
+name = "gridstash"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["Charlie Ryan"]
+description = "Engine-agnostic spatial (Tetris-style) grid inventory: shaped items, rotation, nested containers, stacking, rules, transactions, undo and change events."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/pirchh/gridstash"
+documentation = "https://docs.rs/gridstash"
+readme = "README.md"
+keywords = ["inventory", "gamedev", "grid", "tetris", "bevy"]
+categories = ["game-development", "data-structures"]
+exclude = ["/.github"]
+
+[features]
+default = []
+## Serialize/Deserialize for public types and a versioned save format.
+serde = ["dep:serde"]
+## A small Bevy plugin: inventory component and change messages.
+bevy = ["dep:bevy"]
+
+[dependencies]
+serde = { version = "1.0.200", features = ["derive"], optional = true }
+bevy = { version = "0.20.1", default-features = false, optional = true }
+
+[dev-dependencies]
+proptest = "1.12.0"
+criterion = "0.8.2"
+serde_json = "1.0"
+serde = { version = "1.0.200", features = ["derive"] }
+
+[[example]]
+name = "save_load"
+required-features = ["serde"]
+
+[[bench]]
+name = "auto_place"
+harness = false
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
